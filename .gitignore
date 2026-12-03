@@ -7,3 +7,20 @@ node_modules/
 *.tar.gz
 .sites/
 unraid/dist/
+
+# Secrets, environment files, and private keys
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.local.json
+*.local.yaml
+*.local.yml
+*.local.toml
+credentials.json
+secrets/
+.secrets
