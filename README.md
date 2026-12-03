@@ -45,7 +45,7 @@ The sample uses reserved example domains and documentation addresses. Never comm
 
 Run `node scripts/build-unraid.mjs` to build `unraid/dist/` from the shared app. This edition adds a fat carrier pigeon behind a post-office desk and a 16-pixel favicon. It keeps the same browser-local analysis and explicit lookup prompts.
 
-`unraid/nginx.conf` serves the built assets on container port 8080, and `unraid/compose.yaml` records the container configuration. Deploy the contents of `unraid/` under `/mnt/cache/appdata/homingpigeon/`; the instance binds to LAN port 3004 behind the HTTPS reverse proxy. The container runs as UID 101 with read-only assets, no Linux capabilities and no access to mail or other application data. Use a fresh installation for the Compose example; an existing container created outside Compose must be reconciled before Compose can manage that name.
+`unraid/nginx.conf` serves the built assets on container port 8080, and `unraid/compose.yaml` records the container configuration. Deploy the contents of `unraid/` under `/mnt/cache/appdata/homingpigeon/`; the instance binds to `${BIND_IP:-127.0.0.1}:3004` (set `BIND_IP` to your host LAN IP when placing it behind an HTTPS reverse proxy). The container runs as UID 101 with read-only assets, no Linux capabilities and no access to mail or other application data. Use a fresh installation for the Compose example; an existing container created outside Compose must be reconciled before Compose can manage that name.
 
 ## Development approach
 
